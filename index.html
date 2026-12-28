@@ -5,21 +5,39 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Mercado Digital Angola</title>
 <style>
-*{box-sizing:border-box}body{margin:0;font-family:Arial,sans-serif;background:#f5f7f6;color:#222}
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:#f5f7f6;color:#222}
 header{background:#087443;color:white;padding:20px;text-align:center;font-weight:bold}
-.hero{background:#087443;color:white;text-align:center;padding:38px 15px}.hero h1{font-size:28px}.hero p{line-height:1.6}
-section{padding:22px 15px}.categories,.dashboard-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
-.item,.dash-card{background:white;padding:20px 12px;text-align:center;border-radius:10px;box-shadow:0 2px 8px #ddd}
-.item span,.dash-card span{font-size:27px}h2{color:#087443}
-.auth,.profile,.dashboard{background:white;padding:20px;border-radius:12px;max-width:520px;margin:auto;box-shadow:0 2px 8px #ddd}
-.auth input,.profile input,.profile select{display:block;width:100%;padding:13px;margin:12px 0;border:1px solid #ccc;border-radius:7px;background:white}
+.hero{background:#087443;color:white;text-align:center;padding:38px 15px}
+.hero h1{font-size:28px}
+.hero p{line-height:1.6}
+section{padding:22px 15px}
+.categories,.dashboard-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.item,.dash-card,.listing{background:white;padding:20px 12px;text-align:center;border-radius:10px;box-shadow:0 2px 8px #ddd}
+.item span,.dash-card span{font-size:27px}
+h2{color:#087443}
+.auth,.profile,.dashboard,.publish-box{background:white;padding:20px;border-radius:12px;max-width:600px;margin:auto;box-shadow:0 2px 8px #ddd}
+.auth input,.profile input,.profile select,.publish-box input,.publish-box select,.publish-box textarea,.search-box input{display:block;width:100%;padding:13px;margin:12px 0;border:1px solid #ccc;border-radius:7px;background:white;font:inherit}
+.publish-box textarea{min-height:95px;resize:vertical}
 button{padding:13px;background:#f5b82e;border:0;border-radius:7px;font-weight:bold;cursor:pointer}
-.auth button,.profile button{width:100%;margin-top:8px}
-#mensagem,#mensagemPerfil{font-size:14px;overflow-wrap:anywhere;line-height:1.5}
-#perfilSection,#painelSection{display:none}.welcome{background:#e8f4ed;padding:15px;border-radius:9px;line-height:1.5}
-.dash-card{color:#173c2b}.dash-card p{margin-bottom:0;font-size:14px}
-#painelSection button{margin-top:12px}footer{background:#173c2b;color:white;text-align:center;padding:25px}
-small{color:#555}@media(max-width:360px){.categories,.dashboard-grid{grid-template-columns:1fr}}
+.auth button,.profile button,.publish-box button{width:100%;margin-top:8px}
+#mensagem,#mensagemPerfil,#mensagemAnuncio{font-size:14px;overflow-wrap:anywhere;line-height:1.5}
+#perfilSection,#painelSection,#publicarSection{display:none}
+.welcome{background:#e8f4ed;padding:15px;border-radius:9px;line-height:1.5}
+.dash-card{color:#173c2b}
+.dash-card p{margin-bottom:0;font-size:14px}
+#painelSection button{margin-top:12px}
+#publicarSection button{margin-top:8px}
+#anuncios{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
+.listing{text-align:left;padding:14px}
+.listing img{width:100%;height:160px;object-fit:cover;border-radius:8px;background:#eee}
+.listing h3{margin:10px 0 5px;color:#087443}
+.listing .price{font-weight:bold;font-size:18px}
+.listing p{overflow-wrap:anywhere}
+.search-box{max-width:600px;margin:0 auto 18px}
+footer{background:#173c2b;color:white;text-align:center;padding:25px}
+small{color:#555}
+@media(max-width:360px){.categories,.dashboard-grid{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -45,11 +63,30 @@ small{color:#555}@media(max-width:360px){.categories,.dashboard-grid{grid-templa
 <div class="welcome"><strong>Olá, <span id="nomePainel">utilizador</span>! 👋</strong><p>Bem-vindo ao teu espaço no Mercado Digital Angola.</p></div>
 <div class="dashboard-grid">
 <div class="dash-card"><span>👤</span><strong><p>Minha conta</p></strong><small>Os teus dados pessoais</small></div>
-<div class="dash-card"><span>🛍️</span><strong><p>Explorar produtos</p></strong><small>Ver categorias disponíveis</small></div>
+<div class="dash-card"><span>🛍️</span><strong><p>Explorar produtos</p></strong><small>Ver anúncios disponíveis</small></div>
 <div class="dash-card"><span>📦</span><strong><p>Minhas encomendas</p></strong><small>Área em preparação</small></div>
 <div class="dash-card"><span>❤️</span><strong><p>Favoritos</p></strong><small>Área em preparação</small></div>
 </div>
-<p id="tipoContaResumo"></p><button id="verPerfil" type="button">Abrir Meu Perfil</button>
+<p id="tipoContaResumo"></p>
+<button id="verPerfil" type="button">Abrir Meu Perfil</button>
+<button id="abrirPublicar" type="button">Publicar produto ou serviço</button>
+</div></section>
+
+<section id="publicarSection"><h2>Publicar produto ou serviço</h2><div class="publish-box">
+<p><small>Preenche os dados do teu anúncio. A fotografia deve estar disponível através de um link público (URL).</small></p>
+<select id="tipoAnuncio"><option value="product">Produto</option><option value="service">Serviço</option></select>
+<input id="tituloAnuncio" type="text" placeholder="Nome do produto ou serviço">
+<textarea id="descricaoAnuncio" placeholder="Descrição do anúncio"></textarea>
+<input id="precoAnuncio" type="number" min="1" step="0.01" placeholder="Preço em Kz">
+<select id="categoriaAnuncio">
+<option value="">Escolhe uma categoria</option><option>Electrónicos</option><option>Automóveis</option><option>Imóveis</option><option>Moda</option><option>Agricultura</option><option>Móveis</option><option>Produtos digitais</option><option>Serviços</option><option>Outros</option>
+</select>
+<input id="provinciaAnuncio" type="text" placeholder="Província">
+<input id="municipioAnuncio" type="text" placeholder="Município">
+<input id="imagemAnuncio" type="url" placeholder="Link da fotografia (opcional)">
+<button id="guardarAnuncio">Publicar anúncio</button>
+<button id="voltarDoAnuncio" type="button" style="background:#ddd">Voltar ao painel</button>
+<p id="mensagemAnuncio"></p>
 </div></section>
 
 <section id="perfilSection"><h2>Meu Perfil</h2><div class="profile">
@@ -65,6 +102,11 @@ small{color:#555}@media(max-width:360px){.categories,.dashboard-grid{grid-templa
 <p id="mensagemPerfil"></p>
 </div></section>
 
+<section id="explorarSection"><h2>Produtos e serviços disponíveis</h2>
+<div class="search-box"><input id="pesquisaAnuncios" type="search" placeholder="Pesquisar produtos ou serviços..."></div>
+<div id="anuncios"><p>Entra na tua conta para explorar os anúncios.</p></div>
+</section>
+
 <section><h2>Oportunidades para todos</h2><p>🛍️ Compra produtos e serviços.</p><p>🏪 Vende os teus produtos.</p><p>🤝 Ganha comissões como afiliado.</p><p>🚚 Trabalha com entregas em Angola.</p></section>
 <footer><p>Mercado Digital Angola – Global Marketplace</p><p>Mercado Global, Oportunidades Sem Fronteiras!</p><p>© 2026</p></footer>
 
@@ -74,10 +116,12 @@ const SUPABASE_URL='https://ssaotmwhbylrrsjvqbzy.supabase.co';
 const SUPABASE_KEY='sb_publishable_YVyNcdKRU9JrnpgjrPszAg_wrPl1kOM';
 const supabase=createClient(SUPABASE_URL,SUPABASE_KEY);
 const $=id=>document.getElementById(id);
-const perfilSection=$('perfilSection'),painelSection=$('painelSection'),mensagemPerfil=$('mensagemPerfil');
+const perfilSection=$('perfilSection'),painelSection=$('painelSection'),publicarSection=$('publicarSection'),mensagemPerfil=$('mensagemPerfil');
 function atualizarSessao(session){
- const ok=!!session;$('sair').style.display=ok?'block':'none';$('entrar').style.display=ok?'none':'block';
- $('registar').style.display=ok?'none':'block';painelSection.style.display=ok?'block':'none';perfilSection.style.display='none';
+ const ok=!!session;
+ $('sair').style.display=ok?'block':'none';$('entrar').style.display=ok?'none':'block';
+ $('registar').style.display=ok?'none':'block';painelSection.style.display=ok?'block':'none';
+ perfilSection.style.display='none';publicarSection.style.display='none';
  if(session?.user?.email)$('email').value=session.user.email;
 }
 async function carregarPerfil(user){
@@ -91,6 +135,32 @@ async function carregarPerfil(user){
   const tipos={buyer:'Comprador',seller:'Vendedor',affiliate:'Afiliado'};
   $('tipoContaResumo').textContent='Tipo de conta: '+(tipos[data.account_type]||'Comprador');
  }else{$('nomePainel').textContent='utilizador';$('tipoContaResumo').textContent='Ainda não preencheste o teu perfil.';}
+}
+function mostrarSecao(secao){
+ painelSection.style.display='none';perfilSection.style.display='none';publicarSection.style.display='none';
+ secao.style.display='block';window.scrollTo(0,secao.offsetTop);
+}
+async function carregarAnuncios(){
+ const {data,error}=await supabase.from('products').select('id,title,description,price,category,listing_type,province,municipality,image_url,created_at').eq('status','active').order('created_at',{ascending:false});
+ const area=$('anuncios');
+ if(error){area.textContent='Não foi possível carregar os anúncios: '+error.message;return;}
+ window.listaAnuncios=data||[];renderizarAnuncios();
+}
+function renderizarAnuncios(){
+ const termo=$('pesquisaAnuncios').value.trim().toLowerCase();
+ const area=$('anuncios');area.innerHTML='';
+ const lista=(window.listaAnuncios||[]).filter(a=>(a.title||'').toLowerCase().includes(termo)||(a.description||'').toLowerCase().includes(termo)||(a.category||'').toLowerCase().includes(termo));
+ if(!lista.length){area.textContent='Ainda não existem anúncios correspondentes.';return;}
+ lista.forEach(a=>{
+  const card=document.createElement('article');card.className='listing';
+  if(a.image_url){const img=document.createElement('img');img.src=a.image_url;img.alt=a.title;img.onerror=()=>img.style.display='none';card.appendChild(img);}
+  const h=document.createElement('h3');h.textContent=a.title;card.appendChild(h);
+  const tipo=document.createElement('small');tipo.textContent=a.listing_type==='service'?'Serviço':'Produto';card.appendChild(tipo);
+  const p=document.createElement('p');p.textContent=a.description||'';card.appendChild(p);
+  const price=document.createElement('p');price.className='price';price.textContent=Number(a.price).toLocaleString('pt-PT')+' Kz';card.appendChild(price);
+  const local=document.createElement('small');local.textContent=[a.category,a.municipality,a.province].filter(Boolean).join(' • ');card.appendChild(local);
+  area.appendChild(card);
+ });
 }
 $('registar').addEventListener('click',async()=>{
  const e=$('email').value.trim(),p=$('senha').value;
@@ -106,7 +176,7 @@ $('entrar').addEventListener('click',async()=>{
  $('entrar').disabled=true;$('mensagem').textContent='A iniciar sessão...';
  const {data,error}=await supabase.auth.signInWithPassword({email:e,password:p});$('entrar').disabled=false;
  if(error){$('mensagem').textContent='Não foi possível entrar: '+error.message;return;}
- $('mensagem').textContent='Sessão iniciada com sucesso!';atualizarSessao(data.session);await carregarPerfil(data.user);
+ $('mensagem').textContent='Sessão iniciada com sucesso!';atualizarSessao(data.session);await carregarPerfil(data.user);await carregarAnuncios();
 });
 $('guardarPerfil').addEventListener('click',async()=>{
  const {data:userData,error:userError}=await supabase.auth.getUser();
@@ -120,14 +190,44 @@ $('guardarPerfil').addEventListener('click',async()=>{
  const tipos={buyer:'Comprador',seller:'Vendedor',affiliate:'Afiliado'};$('tipoContaResumo').textContent='Tipo de conta: '+tipos[perfil.account_type];
 });
 $('verPerfil').addEventListener('click',async()=>{
- painelSection.style.display='none';perfilSection.style.display='block';const {data}=await supabase.auth.getUser();
- if(data.user)await carregarPerfil(data.user);window.scrollTo(0,$('perfilSection').offsetTop);
+ mostrarSecao(perfilSection);const {data}=await supabase.auth.getUser();if(data.user)await carregarPerfil(data.user);
 });
+$('abrirPublicar').addEventListener('click',()=>mostrarSecao(publicarSection));
 $('voltarPainel').addEventListener('click',()=>{perfilSection.style.display='none';painelSection.style.display='block';window.scrollTo(0,$('painelSection').offsetTop);});
-$('sair').addEventListener('click',async()=>{const {error}=await supabase.auth.signOut();if(error){$('mensagem').textContent='Não foi possível terminar a sessão: '+error.message;return;} $('mensagem').textContent='Sessão terminada.';atualizarSessao(null);});
-supabase.auth.onAuthStateChange((_event,session)=>{atualizarSessao(session);if(session?.user)setTimeout(()=>carregarPerfil(session.user),0);});
-const {data:sessionData}=await supabase.auth.getSession();atualizarSessao(sessionData.session);if(sessionData.session?.user)await carregarPerfil(sessionData.session.user);
+$('voltarDoAnuncio').addEventListener('click',()=>{publicarSection.style.display='none';painelSection.style.display='block';window.scrollTo(0,$('painelSection').offsetTop);});
+$('guardarAnuncio').addEventListener('click',async()=>{
+ const {data:userData,error:userError}=await supabase.auth.getUser();
+ if(userError||!userData.user){$('mensagemAnuncio').textContent='Entra novamente na tua conta.';return;}
+ const anuncio={
+  seller_id:userData.user.id,
+  title:$('tituloAnuncio').value.trim(),
+  description:$('descricaoAnuncio').value.trim()||null,
+  price:Number($('precoAnuncio').value),
+  category:$('categoriaAnuncio').value,
+  listing_type:$('tipoAnuncio').value,
+  province:$('provinciaAnuncio').value.trim()||null,
+  municipality:$('municipioAnuncio').value.trim()||null,
+  image_url:$('imagemAnuncio').value.trim()||null,
+  status:'active'
+ };
+ if(!anuncio.title||!anuncio.category||!anuncio.price||anuncio.price<=0){$('mensagemAnuncio').textContent='Preenche o nome, a categoria e um preço válido.';return;}
+ const btn=$('guardarAnuncio');btn.disabled=true;$('mensagemAnuncio').textContent='A publicar...';
+ const {error}=await supabase.from('products').insert(anuncio);btn.disabled=false;
+ if(error){$('mensagemAnuncio').textContent='Erro ao publicar: '+error.message;return;}
+ $('mensagemAnuncio').textContent='Anúncio publicado com sucesso!';
+ $('tituloAnuncio').value='';$('descricaoAnuncio').value='';$('precoAnuncio').value='';$('categoriaAnuncio').value='';$('imagemAnuncio').value='';
+ await carregarAnuncios();
+});
+$('pesquisaAnuncios').addEventListener('input',renderizarAnuncios);
+$('sair').addEventListener('click',async()=>{
+ const {error}=await supabase.auth.signOut();if(error){$('mensagem').textContent='Não foi possível terminar a sessão: '+error.message;return;}
+ $('mensagem').textContent='Sessão terminada.';atualizarSessao(null);
+});
+supabase.auth.onAuthStateChange((_event,session)=>{atualizarSessao(session);if(session?.user)setTimeout(()=>{carregarPerfil(session.user);carregarAnuncios();},0);});
+const {data:sessionData}=await supabase.auth.getSession();atualizarSessao(sessionData.session);
+if(sessionData.session?.user){await carregarPerfil(sessionData.session.user);await carregarAnuncios();}
 </script>
 </body>
 </html>
+
 
