@@ -1,273 +1,132 @@
-!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="pt">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Mercado Digital Angola</title>
 <style>
-*{box-sizing:border-box}
-body{margin:0;font-family:Arial,sans-serif;background:#f5f7f6;color:#222}
+*{box-sizing:border-box}body{margin:0;font-family:Arial,sans-serif;background:#f5f7f6;color:#222}
 header{background:#087443;color:white;padding:20px;text-align:center;font-weight:bold}
-.hero{background:#087443;color:white;text-align:center;padding:45px 15px}
-.hero h1{font-size:28px}
-.hero p{line-height:1.6}
-section{padding:25px 15px}
-.categories{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
-.item{background:white;padding:22px 10px;text-align:center;border-radius:10px;box-shadow:0 2px 8px #ddd}
-.item span{font-size:28px}
-h2{color:#087443}
-.auth,.profile{background:white;padding:20px;border-radius:12px;max-width:450px;margin:auto;box-shadow:0 2px 8px #ddd}
+.hero{background:#087443;color:white;text-align:center;padding:38px 15px}.hero h1{font-size:28px}.hero p{line-height:1.6}
+section{padding:22px 15px}.categories,.dashboard-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.item,.dash-card{background:white;padding:20px 12px;text-align:center;border-radius:10px;box-shadow:0 2px 8px #ddd}
+.item span,.dash-card span{font-size:27px}h2{color:#087443}
+.auth,.profile,.dashboard{background:white;padding:20px;border-radius:12px;max-width:520px;margin:auto;box-shadow:0 2px 8px #ddd}
 .auth input,.profile input,.profile select{display:block;width:100%;padding:13px;margin:12px 0;border:1px solid #ccc;border-radius:7px;background:white}
 button{padding:13px;background:#f5b82e;border:0;border-radius:7px;font-weight:bold;cursor:pointer}
 .auth button,.profile button{width:100%;margin-top:8px}
 #mensagem,#mensagemPerfil{font-size:14px;overflow-wrap:anywhere;line-height:1.5}
-#perfilSection{display:none}
-footer{background:#173c2b;color:white;text-align:center;padding:25px}
-small{color:#555}
+#perfilSection,#painelSection{display:none}.welcome{background:#e8f4ed;padding:15px;border-radius:9px;line-height:1.5}
+.dash-card{color:#173c2b}.dash-card p{margin-bottom:0;font-size:14px}
+#painelSection button{margin-top:12px}footer{background:#173c2b;color:white;text-align:center;padding:25px}
+small{color:#555}@media(max-width:360px){.categories,.dashboard-grid{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
 <header>🇦🇴 MERCADO DIGITAL ANGOLA</header>
+<div class="hero"><h1>Bem-vindo ao nosso Marketplace!</h1><p>Compra, vende e encontra oportunidades num só lugar.</p></div>
 
-<div class="hero">
-<h1>Bem-vindo ao nosso Marketplace!</h1>
-<p>Compra, vende e encontra oportunidades num só lugar.</p>
-</div>
+<section><h2>Explora as categorias</h2><div class="categories">
+<div class="item"><span>📱</span><p>Electrónicos</p></div><div class="item"><span>🚗</span><p>Automóveis</p></div>
+<div class="item"><span>🏠</span><p>Imóveis</p></div><div class="item"><span>👕</span><p>Moda</p></div>
+<div class="item"><span>🌾</span><p>Agricultura</p></div><div class="item"><span>🛋️</span><p>Móveis</p></div>
+<div class="item"><span>💻</span><p>Produtos digitais</p></div><div class="item"><span>🛠️</span><p>Serviços</p></div>
+</div></section>
 
-<section>
-<h2>Explora as categorias</h2>
-<div class="categories">
-<div class="item"><span>📱</span><p>Electrónicos</p></div>
-<div class="item"><span>🚗</span><p>Automóveis</p></div>
-<div class="item"><span>🏠</span><p>Imóveis</p></div>
-<div class="item"><span>👕</span><p>Moda</p></div>
-<div class="item"><span>🌾</span><p>Agricultura</p></div>
-<div class="item"><span>🛋️</span><p>Móveis</p></div>
-<div class="item"><span>💻</span><p>Produtos digitais</p></div>
-<div class="item"><span>🛠️</span><p>Serviços</p></div>
-</div>
-</section>
-
-<section>
-<h2>Cria a tua conta ou entra</h2>
-<div class="auth">
+<section><h2>Cria a tua conta ou entra</h2><div class="auth">
 <input type="email" id="email" placeholder="O teu e-mail" autocomplete="email">
 <input type="password" id="senha" placeholder="Palavra-passe (mínimo 8 caracteres)" autocomplete="current-password">
-<button id="registar">Criar conta</button>
-<button id="entrar">Iniciar sessão</button>
+<button id="registar">Criar conta</button><button id="entrar">Iniciar sessão</button>
 <button id="sair" style="display:none;background:#ddd">Terminar sessão</button>
 <p id="mensagem">A tua conta permitirá comprar e vender na plataforma.</p>
-</div>
-</section>
+</div></section>
 
-<section id="perfilSection">
-<h2>Meu Perfil</h2>
-<div class="profile">
+<section id="painelSection"><h2>Painel do Utilizador</h2><div class="dashboard">
+<div class="welcome"><strong>Olá, <span id="nomePainel">utilizador</span>! 👋</strong><p>Bem-vindo ao teu espaço no Mercado Digital Angola.</p></div>
+<div class="dashboard-grid">
+<div class="dash-card"><span>👤</span><strong><p>Minha conta</p></strong><small>Os teus dados pessoais</small></div>
+<div class="dash-card"><span>🛍️</span><strong><p>Explorar produtos</p></strong><small>Ver categorias disponíveis</small></div>
+<div class="dash-card"><span>📦</span><strong><p>Minhas encomendas</p></strong><small>Área em preparação</small></div>
+<div class="dash-card"><span>❤️</span><strong><p>Favoritos</p></strong><small>Área em preparação</small></div>
+</div>
+<p id="tipoContaResumo"></p><button id="verPerfil" type="button">Abrir Meu Perfil</button>
+</div></section>
+
+<section id="perfilSection"><h2>Meu Perfil</h2><div class="profile">
 <p><small>Completa os teus dados para configurares o teu perfil.</small></p>
 <input type="text" id="full_name" placeholder="Nome completo" autocomplete="name">
 <input type="text" id="username" placeholder="Nome de utilizador">
 <input type="tel" id="phone" placeholder="Número de telefone" autocomplete="tel">
-<select id="province">
-<option value="">Seleciona a província</option>
-<option value="Bengo">Bengo</option><option value="Benguela">Benguela</option>
-<option value="Bié">Bié</option><option value="Cabinda">Cabinda</option>
-<option value="Cuando">Cuando</option><option value="Cubango">Cubango</option>
-<option value="Cuanza Norte">Cuanza Norte</option><option value="Cuanza Sul">Cuanza Sul</option>
-<option value="Cunene">Cunene</option><option value="Huambo">Huambo</option>
-<option value="Huíla">Huíla</option><option value="Icolo e Bengo">Icolo e Bengo</option>
-<option value="Luanda">Luanda</option><option value="Lunda Norte">Lunda Norte</option>
-<option value="Lunda Sul">Lunda Sul</option><option value="Malanje">Malanje</option>
-<option value="Moxico">Moxico</option><option value="Moxico Leste">Moxico Leste</option>
-<option value="Namibe">Namibe</option><option value="Uíge">Uíge</option>
-<option value="Zaire">Zaire</option>
-</select>
+<select id="province"><option value="">Seleciona a província</option>
+<option>Bengo</option><option>Benguela</option><option>Bié</option><option>Cabinda</option><option>Cuando</option><option>Cubango</option><option>Cuanza Norte</option><option>Cuanza Sul</option><option>Cunene</option><option>Huambo</option><option>Huíla</option><option>Icolo e Bengo</option><option>Luanda</option><option>Lunda Norte</option><option>Lunda Sul</option><option>Malanje</option><option>Moxico</option><option>Moxico Leste</option><option>Namibe</option><option>Uíge</option><option>Zaire</option></select>
 <input type="text" id="municipality" placeholder="Município">
-<select id="account_type">
-<option value="buyer">Comprador</option>
-<option value="seller">Vendedor</option>
-<option value="affiliate">Afiliado</option>
-</select>
-<button id="guardarPerfil">Guardar perfil</button>
+<select id="account_type"><option value="buyer">Comprador</option><option value="seller">Vendedor</option><option value="affiliate">Afiliado</option></select>
+<button id="guardarPerfil">Guardar perfil</button><button id="voltarPainel" type="button" style="background:#ddd">Voltar ao painel</button>
 <p id="mensagemPerfil"></p>
-</div>
-</section>
+</div></section>
 
-<section>
-<h2>Oportunidades para todos</h2>
-<p>🛍️ Compra produtos e serviços.</p>
-<p>🏪 Vende os teus produtos.</p>
-<p>🤝 Ganha comissões como afiliado.</p>
-<p>🚚 Trabalha com entregas em Angola.</p>
-</section>
-
-<footer>
-<p>Mercado Digital Angola – Global Marketplace</p>
-<p>Mercado Global, Oportunidades Sem Fronteiras!</p>
-<p>© 2026</p>
-</footer>
+<section><h2>Oportunidades para todos</h2><p>🛍️ Compra produtos e serviços.</p><p>🏪 Vende os teus produtos.</p><p>🤝 Ganha comissões como afiliado.</p><p>🚚 Trabalha com entregas em Angola.</p></section>
+<footer><p>Mercado Digital Angola – Global Marketplace</p><p>Mercado Global, Oportunidades Sem Fronteiras!</p><p>© 2026</p></footer>
 
 <script type="module">
 import { createClient } from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm';
-
-const SUPABASE_URL = 'https://ssaotmwhbylrrsjvqbzy.supabase.co';
-const SUPABASE_KEY = 'sb_publishable_YVyNcdKRU9JrnpgjrPszAg_wrPl1kOM';
-const supabase = createClient(SUPABASE_URL, SUPABASE_KEY);
-
-const email = document.getElementById('email');
-const senha = document.getElementById('senha');
-const mensagem = document.getElementById('mensagem');
-const registar = document.getElementById('registar');
-const entrar = document.getElementById('entrar');
-const sair = document.getElementById('sair');
-const perfilSection = document.getElementById('perfilSection');
-const mensagemPerfil = document.getElementById('mensagemPerfil');
-
-function atualizarSessao(session) {
-  const loggedIn = !!session;
-  sair.style.display = loggedIn ? 'block' : 'none';
-  entrar.style.display = loggedIn ? 'none' : 'block';
-  registar.style.display = loggedIn ? 'none' : 'block';
-  perfilSection.style.display = loggedIn ? 'block' : 'none';
-  if (session?.user?.email) email.value = session.user.email;
+const SUPABASE_URL='https://ssaotmwhbylrrsjvqbzy.supabase.co';
+const SUPABASE_KEY='sb_publishable_YVyNcdKRU9JrnpgjrPszAg_wrPl1kOM';
+const supabase=createClient(SUPABASE_URL,SUPABASE_KEY);
+const $=id=>document.getElementById(id);
+const perfilSection=$('perfilSection'),painelSection=$('painelSection'),mensagemPerfil=$('mensagemPerfil');
+function atualizarSessao(session){
+ const ok=!!session;$('sair').style.display=ok?'block':'none';$('entrar').style.display=ok?'none':'block';
+ $('registar').style.display=ok?'none':'block';painelSection.style.display=ok?'block':'none';perfilSection.style.display='none';
+ if(session?.user?.email)$('email').value=session.user.email;
 }
-
-async function carregarPerfil(user) {
-  if (!user) return;
-  mensagemPerfil.textContent = 'A carregar os teus dados...';
-  const { data, error } = await supabase
-    .from('profiles')
-    .select('full_name, username, phone, province, municipality, account_type')
-    .eq('id', user.id)
-    .maybeSingle();
-
-  if (error) {
-    mensagemPerfil.textContent = 'Não foi possível carregar o perfil: ' + error.message;
-    return;
-  }
-
-  if (data) {
-    document.getElementById('full_name').value = data.full_name || '';
-    document.getElementById('username').value = data.username || '';
-    document.getElementById('phone').value = data.phone || '';
-    document.getElementById('province').value = data.province || '';
-    document.getElementById('municipality').value = data.municipality || '';
-    document.getElementById('account_type').value = data.account_type || 'buyer';
-    mensagemPerfil.textContent = 'Os teus dados foram carregados.';
-  } else {
-    mensagemPerfil.textContent = 'Preenche os teus dados e toca em Guardar perfil.';
-  }
+async function carregarPerfil(user){
+ if(!user)return;
+ const {data,error}=await supabase.from('profiles').select('full_name,username,phone,province,municipality,account_type').eq('id',user.id).maybeSingle();
+ if(error){mensagemPerfil.textContent='Erro ao carregar perfil: '+error.message;return;}
+ if(data){
+  $('full_name').value=data.full_name||'';$('username').value=data.username||'';$('phone').value=data.phone||'';
+  $('province').value=data.province||'';$('municipality').value=data.municipality||'';$('account_type').value=data.account_type||'buyer';
+  $('nomePainel').textContent=data.full_name||data.username||'utilizador';
+  const tipos={buyer:'Comprador',seller:'Vendedor',affiliate:'Afiliado'};
+  $('tipoContaResumo').textContent='Tipo de conta: '+(tipos[data.account_type]||'Comprador');
+ }else{$('nomePainel').textContent='utilizador';$('tipoContaResumo').textContent='Ainda não preencheste o teu perfil.';}
 }
-
-registar.addEventListener('click', async () => {
-  const emailValor = email.value.trim();
-  const senhaValor = senha.value;
-  if (!emailValor || senhaValor.length < 8) {
-    mensagem.textContent = 'Introduz um e-mail válido e uma palavra-passe com pelo menos 8 caracteres.';
-    return;
-  }
-  registar.disabled = true;
-  mensagem.textContent = 'A criar a tua conta...';
-  const { data, error } = await supabase.auth.signUp({
-    email: emailValor,
-    password: senhaValor,
-    options: {
-      emailRedirectTo: 'https://noe-01-01-2027.github.io/MERCADO-DIGITAL-ANGOLA-/',
-      data: { full_name: '' }
-    }
-  });
-  registar.disabled = false;
-  if (error) {
-    mensagem.textContent = 'Não foi possível criar a conta: ' + error.message;
-    return;
-  }
-  mensagem.textContent = data.session
-    ? 'Conta criada com sucesso!'
-    : 'Registo iniciado! Abre o teu e-mail e confirma a conta antes de entrar.';
-  atualizarSessao(data.session);
+$('registar').addEventListener('click',async()=>{
+ const e=$('email').value.trim(),p=$('senha').value;
+ if(!e||p.length<8){$('mensagem').textContent='Introduz um e-mail válido e uma palavra-passe com pelo menos 8 caracteres.';return;}
+ $('registar').disabled=true;$('mensagem').textContent='A criar a tua conta...';
+ const {data,error}=await supabase.auth.signUp({email:e,password:p,options:{emailRedirectTo:'https://noe-01-01-2027.github.io/MERCADO-DIGITAL-ANGOLA-/',data:{full_name:''}}});
+ $('registar').disabled=false;if(error){$('mensagem').textContent='Não foi possível criar a conta: '+error.message;return;}
+ $('mensagem').textContent=data.session?'Conta criada com sucesso!':'Registo iniciado! Abre o teu e-mail e confirma a conta antes de entrar.';
+ atualizarSessao(data.session);if(data.user&&data.session)await carregarPerfil(data.user);
 });
-
-entrar.addEventListener('click', async () => {
-  const emailValor = email.value.trim();
-  const senhaValor = senha.value;
-  if (!emailValor || !senhaValor) {
-    mensagem.textContent = 'Preenche o e-mail e a palavra-passe.';
-    return;
-  }
-  entrar.disabled = true;
-  mensagem.textContent = 'A iniciar sessão...';
-  const { data, error } = await supabase.auth.signInWithPassword({
-    email: emailValor,
-    password: senhaValor
-  });
-  entrar.disabled = false;
-  if (error) {
-    mensagem.textContent = 'Não foi possível entrar: ' + error.message;
-    return;
-  }
-  mensagem.textContent = 'Sessão iniciada com sucesso!';
-  atualizarSessao(data.session);
-  await carregarPerfil(data.user);
+$('entrar').addEventListener('click',async()=>{
+ const e=$('email').value.trim(),p=$('senha').value;if(!e||!p){$('mensagem').textContent='Preenche o e-mail e a palavra-passe.';return;}
+ $('entrar').disabled=true;$('mensagem').textContent='A iniciar sessão...';
+ const {data,error}=await supabase.auth.signInWithPassword({email:e,password:p});$('entrar').disabled=false;
+ if(error){$('mensagem').textContent='Não foi possível entrar: '+error.message;return;}
+ $('mensagem').textContent='Sessão iniciada com sucesso!';atualizarSessao(data.session);await carregarPerfil(data.user);
 });
-
-document.getElementById('guardarPerfil').addEventListener('click', async () => {
-  const { data: userData, error: userError } = await supabase.auth.getUser();
-  if (userError || !userData.user) {
-    mensagemPerfil.textContent = 'A tua sessão terminou. Entra novamente.';
-    return;
-  }
-
-  const perfil = {
-    id: userData.user.id,
-    full_name: document.getElementById('full_name').value.trim(),
-    username: document.getElementById('username').value.trim() || null,
-    phone: document.getElementById('phone').value.trim() || null,
-    province: document.getElementById('province').value || null,
-    municipality: document.getElementById('municipality').value.trim() || null,
-    account_type: document.getElementById('account_type').value
-  };
-
-  if (!perfil.full_name) {
-    mensagemPerfil.textContent = 'Escreve o teu nome completo antes de guardar.';
-    return;
-  }
-
-  const botao = document.getElementById('guardarPerfil');
-  botao.disabled = true;
-  mensagemPerfil.textContent = 'A guardar o teu perfil...';
-
-  const { error } = await supabase.from('profiles').upsert(perfil, { onConflict: 'id' });
-  botao.disabled = false;
-
-  if (error) {
-    mensagemPerfil.textContent = 'Erro ao guardar: ' + error.message;
-    return;
-  }
-  mensagemPerfil.textContent = 'Perfil guardado com sucesso!';
+$('guardarPerfil').addEventListener('click',async()=>{
+ const {data:userData,error:userError}=await supabase.auth.getUser();
+ if(userError||!userData.user){mensagemPerfil.textContent='A tua sessão terminou. Entra novamente.';return;}
+ const perfil={id:userData.user.id,full_name:$('full_name').value.trim(),username:$('username').value.trim()||null,phone:$('phone').value.trim()||null,province:$('province').value||null,municipality:$('municipality').value.trim()||null,account_type:$('account_type').value};
+ if(!perfil.full_name){mensagemPerfil.textContent='Escreve o teu nome completo antes de guardar.';return;}
+ const b=$('guardarPerfil');b.disabled=true;mensagemPerfil.textContent='A guardar o teu perfil...';
+ const {error}=await supabase.from('profiles').upsert(perfil,{onConflict:'id'});b.disabled=false;
+ if(error){mensagemPerfil.textContent='Erro ao guardar: '+error.message;return;}
+ mensagemPerfil.textContent='Perfil guardado com sucesso!';$('nomePainel').textContent=perfil.full_name;
+ const tipos={buyer:'Comprador',seller:'Vendedor',affiliate:'Afiliado'};$('tipoContaResumo').textContent='Tipo de conta: '+tipos[perfil.account_type];
 });
-
-sair.addEventListener('click', async () => {
-  const { error } = await supabase.auth.signOut();
-  if (error) {
-    mensagem.textContent = 'Não foi possível terminar a sessão: ' + error.message;
-    return;
-  }
-  mensagem.textContent = 'Sessão terminada.';
-  atualizarSessao(null);
-  mensagemPerfil.textContent = '';
+$('verPerfil').addEventListener('click',async()=>{
+ painelSection.style.display='none';perfilSection.style.display='block';const {data}=await supabase.auth.getUser();
+ if(data.user)await carregarPerfil(data.user);window.scrollTo(0,$('perfilSection').offsetTop);
 });
-
-supabase.auth.onAuthStateChange((_event, session) => {
-  atualizarSessao(session);
-  if (session?.user) {
-    setTimeout(() => carregarPerfil(session.user), 0);
-  }
-});
-
-const { data: sessionData } = await supabase.auth.getSession();
-atualizarSessao(sessionData.session);
-if (sessionData.session?.user) {
-  await carregarPerfil(sessionData.session.user);
-}
+$('voltarPainel').addEventListener('click',()=>{perfilSection.style.display='none';painelSection.style.display='block';window.scrollTo(0,$('painelSection').offsetTop);});
+$('sair').addEventListener('click',async()=>{const {error}=await supabase.auth.signOut();if(error){$('mensagem').textContent='Não foi possível terminar a sessão: '+error.message;return;} $('mensagem').textContent='Sessão terminada.';atualizarSessao(null);});
+supabase.auth.onAuthStateChange((_event,session)=>{atualizarSessao(session);if(session?.user)setTimeout(()=>carregarPerfil(session.user),0);});
+const {data:sessionData}=await supabase.auth.getSession();atualizarSessao(sessionData.session);if(sessionData.session?.user)await carregarPerfil(sessionData.session.user);
 </script>
 </body>
 </html>
