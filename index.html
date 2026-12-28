@@ -1,5 +1,4 @@
-
-<!DOCTYPE html>
+!DOCTYPE html>
 <html lang="pt">
 <head>
 <meta charset="UTF-8">
@@ -9,16 +8,19 @@
 *{box-sizing:border-box}
 body{margin:0;font-family:Arial,sans-serif;background:#f5f7f6;color:#222}
 header{background:#087443;color:white;padding:20px;text-align:center;font-weight:bold}
-.hero{background:#087443;color:white;text-align:center;padding:55px 15px}
-.hero h1{font-size:30px}
+.hero{background:#087443;color:white;text-align:center;padding:45px 15px}
+.hero h1{font-size:28px}
 .hero p{line-height:1.6}
-input{padding:14px;width:65%;max-width:350px;border:0;border-radius:7px}
-button{padding:14px;background:#f5b82e;border:0;border-radius:7px;font-weight:bold}
 section{padding:25px 15px}
 .categories{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
 .item{background:white;padding:22px 10px;text-align:center;border-radius:10px;box-shadow:0 2px 8px #ddd}
 .item span{font-size:28px}
 h2{color:#087443}
+.auth{background:white;padding:20px;border-radius:12px;max-width:450px;margin:auto;box-shadow:0 2px 8px #ddd}
+.auth input{display:block;width:100%;padding:13px;margin:12px 0;border:1px solid #ccc;border-radius:7px}
+button{padding:13px;background:#f5b82e;border:0;border-radius:7px;font-weight:bold;cursor:pointer}
+.auth button{width:100%;margin-top:8px}
+#mensagem{font-size:14px;overflow-wrap:anywhere}
 footer{background:#173c2b;color:white;text-align:center;padding:25px}
 </style>
 </head>
@@ -28,8 +30,6 @@ footer{background:#173c2b;color:white;text-align:center;padding:25px}
 <div class="hero">
 <h1>Bem-vindo ao nosso Marketplace!</h1>
 <p>Compra, vende e encontra oportunidades num só lugar.</p>
-<input type="search" placeholder="O que procuras?">
-<button onclick="alert('Pesquisa disponível em breve!')">Pesquisar</button>
 </div>
 
 <section>
@@ -47,6 +47,18 @@ footer{background:#173c2b;color:white;text-align:center;padding:25px}
 </section>
 
 <section>
+<h2>Cria a tua conta ou entra</h2>
+<div class="auth">
+<input type="email" id="email" placeholder="O teu e-mail" autocomplete="email">
+<input type="password" id="senha" placeholder="Palavra-passe (mínimo 8 caracteres)" autocomplete="current-password">
+<button id="registar">Criar conta</button>
+<button id="entrar">Iniciar sessão</button>
+<button id="sair" style="display:none;background:#ddd">Terminar sessão</button>
+<p id="mensagem">A tua conta permitirá comprar e vender na plataforma.</p>
+</div>
+</section>
+
+<section>
 <h2>Oportunidades para todos</h2>
 <p>🛍️ Compra produtos e serviços.</p>
 <p>🏪 Vende os teus produtos.</p>
@@ -59,5 +71,89 @@ footer{background:#173c2b;color:white;text-align:center;padding:25px}
 <p>Mercado Global, Oportunidades Sem Fronteiras!</p>
 <p>© 2026</p>
 </footer>
+
+<script type="module">
+import { createClient } from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm';
+
+const SUPABASE_URL = 'https://ssaotmwhbylrrsjvqbzy.supabase.co';
+const SUPABASE_KEY = 'sb_publishable_YVyNcdKRU9JrnpgjrPszAg_wrPl1kOM';
+const supabase = createClient(SUPABASE_URL, SUPABASE_KEY);
+
+const email = document.getElementById('email');
+const senha = document.getElementById('senha');
+const mensagem = document.getElementById('mensagem');
+const registar = document.getElementById('registar');
+const entrar = document.getElementById('entrar');
+const sair = document.getElementById('sair');
+
+function atualizarSessao(session) {
+  sair.style.display = session ? 'block' : 'none';
+  entrar.style.display = session ? 'none' : 'block';
+  registar.style.display = session ? 'none' : 'block';
+}
+
+registar.addEventListener('click', async () => {
+  const emailValor = email.value.trim();
+  const senhaValor = senha.value;
+  if (!emailValor || senhaValor.length < 8) {
+    mensagem.textContent = 'Introduz um e-mail válido e uma palavra-passe com pelo menos 8 caracteres.';
+    return;
+  }
+  registar.disabled = true;
+  mensagem.textContent = 'A criar a tua conta...';
+  const { data, error } = await supabase.auth.signUp({
+    email: emailValor,
+    password: senhaValor,
+    options: {
+      emailRedirectTo: 'https://noe-01-01-2027.github.io/MERCADO-DIGITAL-ANGOLA-/'
+    }
+  });
+  registar.disabled = false;
+  if (error) {
+    mensagem.textContent = 'Não foi possível criar a conta: ' + error.message;
+    return;
+  }
+  mensagem.textContent = data.session
+    ? 'Conta criada com sucesso!'
+    : 'Registo iniciado! Abre o teu e-mail e confirma a conta antes de entrar.';
+});
+
+entrar.addEventListener('click', async () => {
+  const emailValor = email.value.trim();
+  const senhaValor = senha.value;
+  if (!emailValor || !senhaValor) {
+    mensagem.textContent = 'Preenche o e-mail e a palavra-passe.';
+    return;
+  }
+  entrar.disabled = true;
+  mensagem.textContent = 'A iniciar sessão...';
+  const { data, error } = await supabase.auth.signInWithPassword({
+    email: emailValor,
+    password: senhaValor
+  });
+  entrar.disabled = false;
+  if (error) {
+    mensagem.textContent = 'Não foi possível entrar: ' + error.message;
+    return;
+  }
+  mensagem.textContent = 'Sessão iniciada com sucesso!';
+  atualizarSessao(data.session);
+});
+
+sair.addEventListener('click', async () => {
+  const { error } = await supabase.auth.signOut();
+  if (error) {
+    mensagem.textContent = 'Não foi possível terminar a sessão: ' + error.message;
+    return;
+  }
+  mensagem.textContent = 'Sessão terminada.';
+  atualizarSessao(null);
+});
+
+supabase.auth.onAuthStateChange((_event, session) => {
+  atualizarSessao(session);
+});
+</script>
 </body>
 </html>
+
