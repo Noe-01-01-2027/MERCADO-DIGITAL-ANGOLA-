@@ -16,12 +16,14 @@ section{padding:25px 15px}
 .item{background:white;padding:22px 10px;text-align:center;border-radius:10px;box-shadow:0 2px 8px #ddd}
 .item span{font-size:28px}
 h2{color:#087443}
-.auth{background:white;padding:20px;border-radius:12px;max-width:450px;margin:auto;box-shadow:0 2px 8px #ddd}
-.auth input{display:block;width:100%;padding:13px;margin:12px 0;border:1px solid #ccc;border-radius:7px}
+.auth,.profile{background:white;padding:20px;border-radius:12px;max-width:450px;margin:auto;box-shadow:0 2px 8px #ddd}
+.auth input,.profile input,.profile select{display:block;width:100%;padding:13px;margin:12px 0;border:1px solid #ccc;border-radius:7px;background:white}
 button{padding:13px;background:#f5b82e;border:0;border-radius:7px;font-weight:bold;cursor:pointer}
-.auth button{width:100%;margin-top:8px}
-#mensagem{font-size:14px;overflow-wrap:anywhere}
+.auth button,.profile button{width:100%;margin-top:8px}
+#mensagem,#mensagemPerfil{font-size:14px;overflow-wrap:anywhere;line-height:1.5}
+#perfilSection{display:none}
 footer{background:#173c2b;color:white;text-align:center;padding:25px}
+small{color:#555}
 </style>
 </head>
 <body>
@@ -58,6 +60,38 @@ footer{background:#173c2b;color:white;text-align:center;padding:25px}
 </div>
 </section>
 
+<section id="perfilSection">
+<h2>Meu Perfil</h2>
+<div class="profile">
+<p><small>Completa os teus dados para configurares o teu perfil.</small></p>
+<input type="text" id="full_name" placeholder="Nome completo" autocomplete="name">
+<input type="text" id="username" placeholder="Nome de utilizador">
+<input type="tel" id="phone" placeholder="Número de telefone" autocomplete="tel">
+<select id="province">
+<option value="">Seleciona a província</option>
+<option value="Bengo">Bengo</option><option value="Benguela">Benguela</option>
+<option value="Bié">Bié</option><option value="Cabinda">Cabinda</option>
+<option value="Cuando">Cuando</option><option value="Cubango">Cubango</option>
+<option value="Cuanza Norte">Cuanza Norte</option><option value="Cuanza Sul">Cuanza Sul</option>
+<option value="Cunene">Cunene</option><option value="Huambo">Huambo</option>
+<option value="Huíla">Huíla</option><option value="Icolo e Bengo">Icolo e Bengo</option>
+<option value="Luanda">Luanda</option><option value="Lunda Norte">Lunda Norte</option>
+<option value="Lunda Sul">Lunda Sul</option><option value="Malanje">Malanje</option>
+<option value="Moxico">Moxico</option><option value="Moxico Leste">Moxico Leste</option>
+<option value="Namibe">Namibe</option><option value="Uíge">Uíge</option>
+<option value="Zaire">Zaire</option>
+</select>
+<input type="text" id="municipality" placeholder="Município">
+<select id="account_type">
+<option value="buyer">Comprador</option>
+<option value="seller">Vendedor</option>
+<option value="affiliate">Afiliado</option>
+</select>
+<button id="guardarPerfil">Guardar perfil</button>
+<p id="mensagemPerfil"></p>
+</div>
+</section>
+
 <section>
 <h2>Oportunidades para todos</h2>
 <p>🛍️ Compra produtos e serviços.</p>
@@ -85,11 +119,43 @@ const mensagem = document.getElementById('mensagem');
 const registar = document.getElementById('registar');
 const entrar = document.getElementById('entrar');
 const sair = document.getElementById('sair');
+const perfilSection = document.getElementById('perfilSection');
+const mensagemPerfil = document.getElementById('mensagemPerfil');
 
 function atualizarSessao(session) {
-  sair.style.display = session ? 'block' : 'none';
-  entrar.style.display = session ? 'none' : 'block';
-  registar.style.display = session ? 'none' : 'block';
+  const loggedIn = !!session;
+  sair.style.display = loggedIn ? 'block' : 'none';
+  entrar.style.display = loggedIn ? 'none' : 'block';
+  registar.style.display = loggedIn ? 'none' : 'block';
+  perfilSection.style.display = loggedIn ? 'block' : 'none';
+  if (session?.user?.email) email.value = session.user.email;
+}
+
+async function carregarPerfil(user) {
+  if (!user) return;
+  mensagemPerfil.textContent = 'A carregar os teus dados...';
+  const { data, error } = await supabase
+    .from('profiles')
+    .select('full_name, username, phone, province, municipality, account_type')
+    .eq('id', user.id)
+    .maybeSingle();
+
+  if (error) {
+    mensagemPerfil.textContent = 'Não foi possível carregar o perfil: ' + error.message;
+    return;
+  }
+
+  if (data) {
+    document.getElementById('full_name').value = data.full_name || '';
+    document.getElementById('username').value = data.username || '';
+    document.getElementById('phone').value = data.phone || '';
+    document.getElementById('province').value = data.province || '';
+    document.getElementById('municipality').value = data.municipality || '';
+    document.getElementById('account_type').value = data.account_type || 'buyer';
+    mensagemPerfil.textContent = 'Os teus dados foram carregados.';
+  } else {
+    mensagemPerfil.textContent = 'Preenche os teus dados e toca em Guardar perfil.';
+  }
 }
 
 registar.addEventListener('click', async () => {
@@ -105,7 +171,8 @@ registar.addEventListener('click', async () => {
     email: emailValor,
     password: senhaValor,
     options: {
-      emailRedirectTo: 'https://noe-01-01-2027.github.io/MERCADO-DIGITAL-ANGOLA-/'
+      emailRedirectTo: 'https://noe-01-01-2027.github.io/MERCADO-DIGITAL-ANGOLA-/',
+      data: { full_name: '' }
     }
   });
   registar.disabled = false;
@@ -116,6 +183,7 @@ registar.addEventListener('click', async () => {
   mensagem.textContent = data.session
     ? 'Conta criada com sucesso!'
     : 'Registo iniciado! Abre o teu e-mail e confirma a conta antes de entrar.';
+  atualizarSessao(data.session);
 });
 
 entrar.addEventListener('click', async () => {
@@ -138,6 +206,43 @@ entrar.addEventListener('click', async () => {
   }
   mensagem.textContent = 'Sessão iniciada com sucesso!';
   atualizarSessao(data.session);
+  await carregarPerfil(data.user);
+});
+
+document.getElementById('guardarPerfil').addEventListener('click', async () => {
+  const { data: userData, error: userError } = await supabase.auth.getUser();
+  if (userError || !userData.user) {
+    mensagemPerfil.textContent = 'A tua sessão terminou. Entra novamente.';
+    return;
+  }
+
+  const perfil = {
+    id: userData.user.id,
+    full_name: document.getElementById('full_name').value.trim(),
+    username: document.getElementById('username').value.trim() || null,
+    phone: document.getElementById('phone').value.trim() || null,
+    province: document.getElementById('province').value || null,
+    municipality: document.getElementById('municipality').value.trim() || null,
+    account_type: document.getElementById('account_type').value
+  };
+
+  if (!perfil.full_name) {
+    mensagemPerfil.textContent = 'Escreve o teu nome completo antes de guardar.';
+    return;
+  }
+
+  const botao = document.getElementById('guardarPerfil');
+  botao.disabled = true;
+  mensagemPerfil.textContent = 'A guardar o teu perfil...';
+
+  const { error } = await supabase.from('profiles').upsert(perfil, { onConflict: 'id' });
+  botao.disabled = false;
+
+  if (error) {
+    mensagemPerfil.textContent = 'Erro ao guardar: ' + error.message;
+    return;
+  }
+  mensagemPerfil.textContent = 'Perfil guardado com sucesso!';
 });
 
 sair.addEventListener('click', async () => {
@@ -148,11 +253,21 @@ sair.addEventListener('click', async () => {
   }
   mensagem.textContent = 'Sessão terminada.';
   atualizarSessao(null);
+  mensagemPerfil.textContent = '';
 });
 
 supabase.auth.onAuthStateChange((_event, session) => {
   atualizarSessao(session);
+  if (session?.user) {
+    setTimeout(() => carregarPerfil(session.user), 0);
+  }
 });
+
+const { data: sessionData } = await supabase.auth.getSession();
+atualizarSessao(sessionData.session);
+if (sessionData.session?.user) {
+  await carregarPerfil(sessionData.session.user);
+}
 </script>
 </body>
 </html>
